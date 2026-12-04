@@ -1,0 +1,14 @@
+<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>保存用</title>
+<style>body{margin:0;background:#111;color:#eee;font-family:-apple-system,"Hiragino Sans",sans-serif;text-align:center}h1{font-size:17px;margin:18px 12px 6px}p{font-size:13px;color:#aaa;margin:6px 16px}
+button{display:block;width:calc(100% - 32px);margin:14px 16px;padding:18px;font-size:18px;font-weight:700;border:0;border-radius:14px;background:#d4a017;color:#111}button:disabled{background:#555;color:#bbb}
+.g{display:grid;grid-template-columns:1fr 1fr 1fr;gap:4px;padding:4px}.g img{width:100%;display:block}#m{min-height:1.2em}</style></head><body>
+<h1>化ける奴に出る7つのサイン</h1><p>11枚</p><button id="b" disabled>準備中…</button><p id="m"></p>
+<p>押すと共有の画面が出ます。「11枚の画像を保存」を押すと全部写真に入ります。</p>
+<div class="g"><img src="01.jpg" alt="1枚目"><img src="02.jpg" alt="2枚目"><img src="03.jpg" alt="3枚目"><img src="04.jpg" alt="4枚目"><img src="05.jpg" alt="5枚目"><img src="06.jpg" alt="6枚目"><img src="07.jpg" alt="7枚目"><img src="08.jpg" alt="8枚目"><img src="09.jpg" alt="9枚目"><img src="10.jpg" alt="10枚目"><img src="11.jpg" alt="11枚目"></div>
+<script>
+const N=11, P="d3a_sign7"; let F=null; const b=document.getElementById('b'), m=document.getElementById('m');
+Promise.all(Array.from({length:N},(_,i)=>fetch(String(i+1).padStart(2,'0')+'.jpg').then(r=>r.blob()).then(x=>new File([x],P+'_'+String(i+1).padStart(2,'0')+'.jpg',{type:'image/jpeg'}))))
+.then(f=>{F=f; if(navigator.canShare&&navigator.canShare({files:f})){b.disabled=false;b.textContent=N+'枚を写真に保存'}else{b.textContent='この画面では一括保存ができません';m.textContent='Safariで開き直すか、下の画像を長押しで保存してください'}})
+.catch(()=>{b.textContent='読み込みに失敗しました';m.textContent='電波の良い所でページを開き直してください'});
+b.onclick=async()=>{try{await navigator.share({files:F});m.textContent='「画像を保存」を押していれば完了です'}catch(e){if(e.name!=='AbortError')m.textContent='もう一度押してください'}};
+</script></body></html>
